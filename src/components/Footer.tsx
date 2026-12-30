@@ -171,12 +171,17 @@ export const Footer = () => {
             <NavLink href="/" rel="noopener noreferrer">
               Početna
             </NavLink>
+            <NavLink href="/news" rel="noopener noreferrer">
+              Novosti
+            </NavLink>
             <NavLink href="/about" rel="noopener noreferrer">
               O nama
             </NavLink>
+            {/* Galerija je privremeno skrivena
             <NavLink href="/gallery" rel="noopener noreferrer">
               Galerija
             </NavLink>
+            */}
           </NavGroup>
         </div>
 

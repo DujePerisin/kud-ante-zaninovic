@@ -38,7 +38,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { createClient } from "@/prismicio";
 import { components } from "@/slices";
-import { FadeIn } from "@/components/FadeIn"; 
+import { AlbumGrid } from "@/components/AlbumGrid";
+import { FadeIn } from "@/components/FadeIn";
 
 export default async function GalleryPage() {
   const client = createClient();
@@ -47,6 +48,8 @@ export default async function GalleryPage() {
   return (
     <>
       <SliceZone slices={page.data.slices} components={components} />
+
+      <AlbumGrid />
 
       <section className="mx-auto max-w-6xl px-6 py-16 md:py-24 text-center">
         <h2 className="font-display text-xl sm:text-2xl md:text-3xl tracking-[0.4rem] flex justify-center">

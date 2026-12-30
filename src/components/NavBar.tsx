@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import clsx from "clsx";
 import Image from "next/image";
 import Link from "next/link";
@@ -61,7 +61,7 @@ const NavIcons = ({ tabIndex }: NavIconsProps) => {
         className="cursor-pointer p-2.5 text-white transition-colors duration-300 rounded-4xl hover:bg-white/20"
       >
         <Image
-          src="instagram-white-icon.svg"
+          src="/instagram-white-icon.svg"
           alt="Instagram"
           width={18}
           height={18}
@@ -87,7 +87,7 @@ const NavIcons = ({ tabIndex }: NavIconsProps) => {
         className="cursor-pointer p-2.5 text-white transition-colors duration-300 rounded-4xl hover:bg-white/20"
       >
         <Image
-          src="facebook-white-icon.svg"
+          src="/facebook-white-icon.svg"
           alt="Facebook"
           width={18}
           height={18}
@@ -118,6 +118,9 @@ export function LoginButton() {
 export const NavBar = ({ settings }: NavBarProps) => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const toggleDrawer = () => setIsDrawerOpen((v) => !v);
+  const hasNewsLink = settings.data.navigation_link.some(
+    (link) => link.link_type === "Document" && link.type === "news"
+  );
 
   return (
     <header>
@@ -184,14 +187,26 @@ export const NavBar = ({ settings }: NavBarProps) => {
         </div>
 
         <nav className="space-y-4" aria-label="Main Navigation">
-          {settings.data.navigation_link.map((link) => (
-            <PrismicNextLink
-              field={link}
-              onClick={() => setIsDrawerOpen(false)}
-              key={link.key}
-              className="block border-b border-white/10 py-2 text-xl font-semibold uppercase tracking-wide text-white hover:text-gray-300"
-              tabIndex={isDrawerOpen ? 0 : -1}
-            />
+          {settings.data.navigation_link.map((link, index) => (
+            <Fragment key={link.key}>
+              <PrismicNextLink
+                field={link}
+                onClick={() => setIsDrawerOpen(false)}
+                className="block border-b border-white/10 py-2 text-xl font-semibold uppercase tracking-wide text-white hover:text-gray-300"
+                tabIndex={isDrawerOpen ? 0 : -1}
+              />
+              {/* Shown until Novosti is added to the navigation in Prismic Settings */}
+              {index === 0 && !hasNewsLink && (
+                <Link
+                  href="/news"
+                  onClick={() => setIsDrawerOpen(false)}
+                  className="block border-b border-white/10 py-2 text-xl font-semibold uppercase tracking-wide text-white hover:text-gray-300"
+                  tabIndex={isDrawerOpen ? 0 : -1}
+                >
+                  Novosti
+                </Link>
+              )}
+            </Fragment>
           ))}
 
           {/* Members link */}

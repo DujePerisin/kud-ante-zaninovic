@@ -1,0 +1,102 @@
+{
+  "format": "page",
+  "id": "album",
+  "label": "Album",
+  "repeatable": true,
+  "status": true,
+  "json": {
+    "Main": {
+      "title": {
+        "type": "StructuredText",
+        "config": {
+          "label": "Naslov",
+          "placeholder": "",
+          "allowTargetBlank": true,
+          "single": "heading1"
+        }
+      },
+      "uid": {
+        "type": "UID",
+        "config": {
+          "label": "UID (adresa stranice)",
+          "placeholder": "npr. nastup-u-splitu"
+        }
+      },
+      "date": {
+        "type": "Date",
+        "config": {
+          "label": "Datum",
+          "placeholder": ""
+        }
+      },
+      "description": {
+        "type": "StructuredText",
+        "config": {
+          "label": "Opis",
+          "placeholder": "",
+          "allowTargetBlank": true,
+          "multi": "paragraph,strong,em,hyperlink"
+        }
+      },
+      "cover": {
+        "type": "Image",
+        "config": {
+          "label": "Naslovna fotografija",
+          "constraint": {},
+          "thumbnails": []
+        }
+      },
+      "photos": {
+        "type": "Group",
+        "config": {
+          "label": "Fotografije",
+          "repeat": true,
+          "fields": {
+            "image": {
+              "type": "Image",
+              "config": {
+                "label": "Fotografija",
+                "constraint": {},
+                "thumbnails": []
+              }
+            },
+            "caption": {
+              "type": "Text",
+              "config": {
+                "label": "Opis fotografije",
+                "placeholder": "Nije obavezno"
+              }
+            }
+          }
+        }
+      }
+    },
+    "SEO & Metadata": {
+      "meta_title": {
+        "type": "Text",
+        "config": {
+          "label": "Meta Title",
+          "placeholder": "Ako je prazno, koristi se naslov"
+        }
+      },
+      "meta_description": {
+        "type": "Text",
+        "config": {
+          "label": "Meta Description",
+          "placeholder": "Ako je prazno, koristi se kratki opis"
+        }
+      },
+      "meta_image": {
+        "type": "Image",
+        "config": {
+          "label": "Meta Image",
+          "constraint": {
+            "width": 2400,
+            "height": 1260
+          },
+          "thumbnails": []
+        }
+      }
+    }
+  }
+}

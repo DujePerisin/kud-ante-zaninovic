@@ -5,23 +5,32 @@ import Link from "next/link";
 
 export type MediaConsentStatus = "unknown" | "granted" | "denied";
 
+// Keeps every component using the hook in sync when one of them changes consent.
+const CONSENT_EVENT = "mediaConsentChange";
+
 export function useMediaConsent() {
   const [status, setStatus] = useState<MediaConsentStatus>("unknown");
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const stored = window.localStorage.getItem("mediaConsent");
-    if (stored === "granted" || stored === "denied") {
-      setStatus(stored);
-    } else {
-      setStatus("unknown");
-    }
+    const sync = () => {
+      const stored = window.localStorage.getItem("mediaConsent");
+      if (stored === "granted" || stored === "denied") {
+        setStatus(stored);
+      } else {
+        setStatus("unknown");
+      }
+    };
+    sync();
+    window.addEventListener(CONSENT_EVENT, sync);
+    return () => window.removeEventListener(CONSENT_EVENT, sync);
   }, []);
 
   const accept = () => {
     setStatus("granted");
     if (typeof window !== "undefined") {
       window.localStorage.setItem("mediaConsent", "granted");
+      window.dispatchEvent(new Event(CONSENT_EVENT));
     }
   };
 
@@ -29,6 +38,7 @@ export function useMediaConsent() {
     setStatus("denied");
     if (typeof window !== "undefined") {
       window.localStorage.setItem("mediaConsent", "denied");
+      window.dispatchEvent(new Event(CONSENT_EVENT));
     }
   };
 

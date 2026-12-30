@@ -56,12 +56,14 @@ export default function NotFound() {
                 >
                   Početna
                 </Link>
+                {/* Galerija je privremeno skrivena
                 <Link
                   href="/gallery"
                   className="rounded-xl border border-white/20 px-5 py-3 font-medium"
                 >
                   Galerija
                 </Link>
+                */}
                 <Link
                   href="/about"
                   className="rounded-xl border border-white/20 px-5 py-3 font-medium"

@@ -1,0 +1,43 @@
+{
+  "id": "article_gallery",
+  "type": "SharedSlice",
+  "name": "ArticleGallery",
+  "description": "Više fotografija u članku",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Default",
+      "imageUrl": "",
+      "primary": {
+        "photos": {
+          "type": "Group",
+          "config": {
+            "label": "Fotografije",
+            "repeat": true,
+            "fields": {
+              "image": {
+                "type": "Image",
+                "config": {
+                  "label": "Fotografija",
+                  "constraint": {},
+                  "thumbnails": []
+                }
+              },
+              "caption": {
+                "type": "Text",
+                "config": {
+                  "label": "Opis fotografije",
+                  "placeholder": "Nije obavezno"
+                }
+              }
+            }
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

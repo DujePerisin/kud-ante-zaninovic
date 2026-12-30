@@ -23,6 +23,9 @@ const routes: Route[] = [
    { type: "gallery", path: "/gallery" },
    { type: "dances", path: "/dances" },
    { type: "contact", path: "/contact" },
+   { type: "news", path: "/news" },
+   { type: "article", path: "/news/:uid" },
+   { type: "album", path: "/gallery/:uid" },
 ];
 
 /**

@@ -1,0 +1,68 @@
+{
+  "id": "article_video",
+  "type": "SharedSlice",
+  "name": "ArticleVideo",
+  "description": "YouTube video ili video iz Prismica",
+  "variations": [
+    {
+      "id": "default",
+      "name": "YouTube",
+      "docURL": "...",
+      "version": "initial",
+      "description": "YouTube video",
+      "imageUrl": "",
+      "primary": {
+        "youtube_url": {
+          "type": "Text",
+          "config": {
+            "label": "YouTube poveznica",
+            "placeholder": "https://www.youtube.com/watch?v=..."
+          }
+        },
+        "caption": {
+          "type": "Text",
+          "config": {
+            "label": "Opis videa",
+            "placeholder": "Nije obavezno"
+          }
+        }
+      },
+      "items": {}
+    },
+    {
+      "id": "upload",
+      "name": "Upload",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Video iz Prismic medijateke",
+      "imageUrl": "",
+      "primary": {
+        "video": {
+          "type": "Link",
+          "config": {
+            "label": "Video datoteka (MP4)",
+            "placeholder": "",
+            "select": "media",
+            "allowTargetBlank": false
+          }
+        },
+        "poster": {
+          "type": "Image",
+          "config": {
+            "label": "Slika prije pokretanja",
+            "constraint": {},
+            "thumbnails": []
+          }
+        },
+        "caption": {
+          "type": "Text",
+          "config": {
+            "label": "Opis videa",
+            "placeholder": "Nije obavezno"
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

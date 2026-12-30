@@ -135,6 +135,260 @@ interface AboutDocumentData {
 export type AboutDocument<Lang extends string = string> =
   prismic.PrismicDocumentWithoutUID<Simplify<AboutDocumentData>, "about", Lang>;
 
+/**
+ * Item in *Album → Fotografije*
+ */
+export interface AlbumDocumentDataPhotosItem {
+  /**
+   * Fotografija field in *Album → Fotografije*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: album.photos[].image
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  image: prismic.ImageField<never>;
+
+  /**
+   * Opis fotografije field in *Album → Fotografije*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Nije obavezno
+   * - **API ID Path**: album.photos[].caption
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  caption: prismic.KeyTextField;
+}
+
+/**
+ * Content for Album documents
+ */
+interface AlbumDocumentData {
+  /**
+   * Naslov field in *Album*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: album.title
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  title: prismic.RichTextField;
+
+  /**
+   * Datum field in *Album*
+   *
+   * - **Field Type**: Date
+   * - **Placeholder**: *None*
+   * - **API ID Path**: album.date
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/fields/date
+   */
+  date: prismic.DateField;
+
+  /**
+   * Opis field in *Album*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: album.description
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  description: prismic.RichTextField;
+
+  /**
+   * Naslovna fotografija field in *Album*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: album.cover
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  cover: prismic.ImageField<never>;
+
+  /**
+   * Fotografije field in *Album*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: album.photos[]
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  photos: prismic.GroupField<Simplify<AlbumDocumentDataPhotosItem>> /**
+   * Meta Title field in *Album*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Ako je prazno, koristi se naslov
+   * - **API ID Path**: album.meta_title
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */;
+  meta_title: prismic.KeyTextField;
+
+  /**
+   * Meta Description field in *Album*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Ako je prazno, koristi se kratki opis
+   * - **API ID Path**: album.meta_description
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  meta_description: prismic.KeyTextField;
+
+  /**
+   * Meta Image field in *Album*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: album.meta_image
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  meta_image: prismic.ImageField<never>;
+}
+
+/**
+ * Album document from Prismic
+ *
+ * - **API ID**: `album`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type AlbumDocument<Lang extends string = string> =
+  prismic.PrismicDocumentWithUID<Simplify<AlbumDocumentData>, "album", Lang>;
+
+type ArticleDocumentDataSlicesSlice =
+  | ArticleTextSlice
+  | ArticleImageSlice
+  | ArticleGallerySlice
+  | ArticleVideoSlice;
+
+/**
+ * Content for Article documents
+ */
+interface ArticleDocumentData {
+  /**
+   * Naslov field in *Article*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: article.title
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  title: prismic.RichTextField;
+
+  /**
+   * Datum field in *Article*
+   *
+   * - **Field Type**: Date
+   * - **Placeholder**: *None*
+   * - **API ID Path**: article.date
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/fields/date
+   */
+  date: prismic.DateField;
+
+  /**
+   * Kategorija field in *Article*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **API ID Path**: article.category
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  category: prismic.SelectField<
+    "Nastupi" | "Putovanja" | "Nagrade" | "Najave" | "Društvo"
+  >;
+
+  /**
+   * Kratki opis field in *Article*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Jedna do dvije rečenice za karticu i početak članka
+   * - **API ID Path**: article.excerpt
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  excerpt: prismic.KeyTextField;
+
+  /**
+   * Naslovna fotografija field in *Article*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: article.cover
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  cover: prismic.ImageField<never>;
+
+  /**
+   * Slice Zone field in *Article*
+   *
+   * - **Field Type**: Slice Zone
+   * - **Placeholder**: *None*
+   * - **API ID Path**: article.slices[]
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/slices
+   */
+  slices: prismic.SliceZone<ArticleDocumentDataSlicesSlice> /**
+   * Meta Title field in *Article*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Ako je prazno, koristi se naslov
+   * - **API ID Path**: article.meta_title
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */;
+  meta_title: prismic.KeyTextField;
+
+  /**
+   * Meta Description field in *Article*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Ako je prazno, koristi se kratki opis
+   * - **API ID Path**: article.meta_description
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  meta_description: prismic.KeyTextField;
+
+  /**
+   * Meta Image field in *Article*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: article.meta_image
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  meta_image: prismic.ImageField<never>;
+}
+
+/**
+ * Article document from Prismic
+ *
+ * - **API ID**: `article`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type ArticleDocument<Lang extends string = string> =
+  prismic.PrismicDocumentWithUID<
+    Simplify<ArticleDocumentData>,
+    "article",
+    Lang
+  >;
+
 type ContactDocumentDataSlicesSlice = ContactDetailsSlice | ContactHeroSlice;
 
 /**
@@ -470,6 +724,7 @@ export type GalleryDocument<Lang extends string = string> =
   >;
 
 type HomepageDocumentDataSlicesSlice =
+  | LatestNewsSlice
   | HeroYoutubeSlice
   | HeroIstaknutoSlice
   | ButtonSlice
@@ -544,6 +799,87 @@ export type HomepageDocument<Lang extends string = string> =
   >;
 
 /**
+ * Content for Novosti documents
+ */
+interface NewsDocumentData {
+  /**
+   * Naslov field in *Novosti*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Novosti
+   * - **API ID Path**: news.title
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  title: prismic.KeyTextField;
+
+  /**
+   * Tekst iznad naslova field in *Novosti*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Iz života društva
+   * - **API ID Path**: news.eyebrow
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  eyebrow: prismic.KeyTextField;
+
+  /**
+   * Fotografija u zaglavlju field in *Novosti*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: news.image
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  image: prismic.ImageField<never> /**
+   * Meta Title field in *Novosti*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: A title of the page used for social media and search engines
+   * - **API ID Path**: news.meta_title
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */;
+  meta_title: prismic.KeyTextField;
+
+  /**
+   * Meta Description field in *Novosti*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: A brief summary of the page
+   * - **API ID Path**: news.meta_description
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  meta_description: prismic.KeyTextField;
+
+  /**
+   * Meta Image field in *Novosti*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: news.meta_image
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  meta_image: prismic.ImageField<never>;
+}
+
+/**
+ * Novosti document from Prismic
+ *
+ * - **API ID**: `news`
+ * - **Repeatable**: `false`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type NewsDocument<Lang extends string = string> =
+  prismic.PrismicDocumentWithoutUID<Simplify<NewsDocumentData>, "news", Lang>;
+
+/**
  * Content for Settings documents
  */
 interface SettingsDocumentData {
@@ -612,11 +948,14 @@ export type SettingsDocument<Lang extends string = string> =
 
 export type AllDocumentTypes =
   | AboutDocument
+  | AlbumDocument
+  | ArticleDocument
   | ContactDocument
   | DancesDocument
   | FragranceDocument
   | GalleryDocument
   | HomepageDocument
+  | NewsDocument
   | SettingsDocument;
 
 /**
@@ -891,6 +1230,283 @@ type AlternateGridSliceVariation =
 export type AlternateGridSlice = prismic.SharedSlice<
   "alternate_grid",
   AlternateGridSliceVariation
+>;
+
+/**
+ * Item in *ArticleGallery → Default → Primary → Fotografije*
+ */
+export interface ArticleGallerySliceDefaultPrimaryPhotosItem {
+  /**
+   * Fotografija field in *ArticleGallery → Default → Primary → Fotografije*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: article_gallery.default.primary.photos[].image
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  image: prismic.ImageField<never>;
+
+  /**
+   * Opis fotografije field in *ArticleGallery → Default → Primary → Fotografije*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Nije obavezno
+   * - **API ID Path**: article_gallery.default.primary.photos[].caption
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  caption: prismic.KeyTextField;
+}
+
+/**
+ * Primary content in *ArticleGallery → Default → Primary*
+ */
+export interface ArticleGallerySliceDefaultPrimary {
+  /**
+   * Fotografije field in *ArticleGallery → Default → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: article_gallery.default.primary.photos[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  photos: prismic.GroupField<
+    Simplify<ArticleGallerySliceDefaultPrimaryPhotosItem>
+  >;
+}
+
+/**
+ * Default variation for ArticleGallery Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ArticleGallerySliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<ArticleGallerySliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *ArticleGallery*
+ */
+type ArticleGallerySliceVariation = ArticleGallerySliceDefault;
+
+/**
+ * ArticleGallery Shared Slice
+ *
+ * - **API ID**: `article_gallery`
+ * - **Description**: Više fotografija u članku
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ArticleGallerySlice = prismic.SharedSlice<
+  "article_gallery",
+  ArticleGallerySliceVariation
+>;
+
+/**
+ * Primary content in *ArticleImage → Default → Primary*
+ */
+export interface ArticleImageSliceDefaultPrimary {
+  /**
+   * Fotografija field in *ArticleImage → Default → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: article_image.default.primary.image
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  image: prismic.ImageField<never>;
+
+  /**
+   * Opis fotografije field in *ArticleImage → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Nije obavezno
+   * - **API ID Path**: article_image.default.primary.caption
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  caption: prismic.KeyTextField;
+}
+
+/**
+ * Default variation for ArticleImage Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ArticleImageSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<ArticleImageSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *ArticleImage*
+ */
+type ArticleImageSliceVariation = ArticleImageSliceDefault;
+
+/**
+ * ArticleImage Shared Slice
+ *
+ * - **API ID**: `article_image`
+ * - **Description**: Jedna fotografija s opisom
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ArticleImageSlice = prismic.SharedSlice<
+  "article_image",
+  ArticleImageSliceVariation
+>;
+
+/**
+ * Primary content in *ArticleText → Default → Primary*
+ */
+export interface ArticleTextSliceDefaultPrimary {
+  /**
+   * Tekst field in *ArticleText → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: article_text.default.primary.body
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  body: prismic.RichTextField;
+}
+
+/**
+ * Default variation for ArticleText Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ArticleTextSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<ArticleTextSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *ArticleText*
+ */
+type ArticleTextSliceVariation = ArticleTextSliceDefault;
+
+/**
+ * ArticleText Shared Slice
+ *
+ * - **API ID**: `article_text`
+ * - **Description**: Tekst članka
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ArticleTextSlice = prismic.SharedSlice<
+  "article_text",
+  ArticleTextSliceVariation
+>;
+
+/**
+ * Primary content in *ArticleVideo → YouTube → Primary*
+ */
+export interface ArticleVideoSliceDefaultPrimary {
+  /**
+   * YouTube poveznica field in *ArticleVideo → YouTube → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: https://www.youtube.com/watch?v=...
+   * - **API ID Path**: article_video.default.primary.youtube_url
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  youtube_url: prismic.KeyTextField;
+
+  /**
+   * Opis videa field in *ArticleVideo → YouTube → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Nije obavezno
+   * - **API ID Path**: article_video.default.primary.caption
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  caption: prismic.KeyTextField;
+}
+
+/**
+ * YouTube variation for ArticleVideo Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: YouTube video
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ArticleVideoSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<ArticleVideoSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Primary content in *ArticleVideo → Upload → Primary*
+ */
+export interface ArticleVideoSliceUploadPrimary {
+  /**
+   * Video datoteka (MP4) field in *ArticleVideo → Upload → Primary*
+   *
+   * - **Field Type**: Link to Media
+   * - **Placeholder**: *None*
+   * - **API ID Path**: article_video.upload.primary.video
+   * - **Documentation**: https://prismic.io/docs/fields/link-to-media
+   */
+  video: prismic.LinkToMediaField<prismic.FieldState, never>;
+
+  /**
+   * Slika prije pokretanja field in *ArticleVideo → Upload → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: article_video.upload.primary.poster
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  poster: prismic.ImageField<never>;
+
+  /**
+   * Opis videa field in *ArticleVideo → Upload → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Nije obavezno
+   * - **API ID Path**: article_video.upload.primary.caption
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  caption: prismic.KeyTextField;
+}
+
+/**
+ * Upload variation for ArticleVideo Slice
+ *
+ * - **API ID**: `upload`
+ * - **Description**: Video iz Prismic medijateke
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ArticleVideoSliceUpload = prismic.SharedSliceVariation<
+  "upload",
+  Simplify<ArticleVideoSliceUploadPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *ArticleVideo*
+ */
+type ArticleVideoSliceVariation =
+  | ArticleVideoSliceDefault
+  | ArticleVideoSliceUpload;
+
+/**
+ * ArticleVideo Shared Slice
+ *
+ * - **API ID**: `article_video`
+ * - **Description**: YouTube video ili video iz Prismica
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ArticleVideoSlice = prismic.SharedSlice<
+  "article_video",
+  ArticleVideoSliceVariation
 >;
 
 /**
@@ -1749,6 +2365,71 @@ export type HeroYoutubeSlice = prismic.SharedSlice<
 >;
 
 /**
+ * Primary content in *LatestNews → Default → Primary*
+ */
+export interface LatestNewsSliceDefaultPrimary {
+  /**
+   * Eyebrow field in *LatestNews → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Iz života društva
+   * - **API ID Path**: latest_news.default.primary.eyebrow
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  eyebrow: prismic.KeyTextField;
+
+  /**
+   * Heading field in *LatestNews → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: latest_news.default.primary.heading
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  heading: prismic.RichTextField;
+
+  /**
+   * Tekst gumba field in *LatestNews → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Sve novosti
+   * - **API ID Path**: latest_news.default.primary.button_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  button_label: prismic.KeyTextField;
+}
+
+/**
+ * Default variation for LatestNews Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type LatestNewsSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<LatestNewsSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *LatestNews*
+ */
+type LatestNewsSliceVariation = LatestNewsSliceDefault;
+
+/**
+ * LatestNews Shared Slice
+ *
+ * - **API ID**: `latest_news`
+ * - **Description**: Najnovije novosti na početnoj stranici
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type LatestNewsSlice = prismic.SharedSlice<
+  "latest_news",
+  LatestNewsSliceVariation
+>;
+
+/**
  * Primary content in *PersonGrid → Default → Primary*
  */
 export interface PersonGridSliceDefaultPrimary {
@@ -2287,6 +2968,12 @@ declare module "@prismicio/client" {
       AboutDocument,
       AboutDocumentData,
       AboutDocumentDataSlicesSlice,
+      AlbumDocument,
+      AlbumDocumentData,
+      AlbumDocumentDataPhotosItem,
+      ArticleDocument,
+      ArticleDocumentData,
+      ArticleDocumentDataSlicesSlice,
       ContactDocument,
       ContactDocumentData,
       ContactDocumentDataSlicesSlice,
@@ -2302,6 +2989,8 @@ declare module "@prismicio/client" {
       HomepageDocument,
       HomepageDocumentData,
       HomepageDocumentDataSlicesSlice,
+      NewsDocument,
+      NewsDocumentData,
       SettingsDocument,
       SettingsDocumentData,
       AllDocumentTypes,
@@ -2317,6 +3006,25 @@ declare module "@prismicio/client" {
       AlternateGridSliceVariation,
       AlternateGridSliceDefault,
       AlternateGridSliceImageRight,
+      ArticleGallerySlice,
+      ArticleGallerySliceDefaultPrimaryPhotosItem,
+      ArticleGallerySliceDefaultPrimary,
+      ArticleGallerySliceVariation,
+      ArticleGallerySliceDefault,
+      ArticleImageSlice,
+      ArticleImageSliceDefaultPrimary,
+      ArticleImageSliceVariation,
+      ArticleImageSliceDefault,
+      ArticleTextSlice,
+      ArticleTextSliceDefaultPrimary,
+      ArticleTextSliceVariation,
+      ArticleTextSliceDefault,
+      ArticleVideoSlice,
+      ArticleVideoSliceDefaultPrimary,
+      ArticleVideoSliceUploadPrimary,
+      ArticleVideoSliceVariation,
+      ArticleVideoSliceDefault,
+      ArticleVideoSliceUpload,
       ButtonSlice,
       ButtonSliceDefaultPrimary,
       ButtonSliceVariation,
@@ -2361,6 +3069,10 @@ declare module "@prismicio/client" {
       HeroYoutubeSliceDefaultPrimary,
       HeroYoutubeSliceVariation,
       HeroYoutubeSliceDefault,
+      LatestNewsSlice,
+      LatestNewsSliceDefaultPrimary,
+      LatestNewsSliceVariation,
+      LatestNewsSliceDefault,
       PersonGridSlice,
       PersonGridSliceDefaultPrimary,
       PersonGridSliceVariation,
